@@ -19,7 +19,7 @@ RUN mkdir /etc/nginx/certs \
 ARG TARGETARCH
 
 RUN cd /usr/local/bin/ \
-  && curl -L https://github.com/FiloSottile/mkcert/releases/download/v1.4.3/mkcert-v1.4.3-linux-$TARGETARCH -o mkcert \
+  && curl -L https://github.com/FiloSottile/mkcert/releases/download/v1.4.4/mkcert-v1.4.4-linux-$TARGETARCH -o mkcert \
   && chmod +x mkcert
 
 COPY ./conf/nginx.conf /etc/nginx/
