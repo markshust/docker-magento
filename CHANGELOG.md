@@ -6,6 +6,25 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [54.0.0] - 2026-12-01
+
+### Added
+- New `markoshust/magento-nginx:1.30` image (`images/nginx/1.30`, tags `1.30` / `1.30-0`, nginx 1.30.8, mkcert v1.4.4), now the default for every supported Magento and Mage-OS version. See **Fixed** for why. [PR #1467](https://github.com/markshust/docker-magento/pull/1467)
+- New `markoshust/magento-rabbitmq:4.3` (`4.3-0`) and `markoshust/magento-varnish:8.0` (`8.0-0`) images, matching Adobe's current requirements. RabbitMQ 4.3 is the new default; Varnish 8.0 is what the commented-out `varnish` service in `compose.yaml` now points to. [PR #1468](https://github.com/markshust/docker-magento/pull/1468)
+- New PHP 8.6 image (`8.6-fpm` / `8.6-fpm-xdebug`, tag `-1`) **for early testing only**. No Magento or Mage-OS release supports PHP 8.6 yet, so `bin/detect-versions` never selects it; opt in through `compose.override.yaml`. The official PHP 8.6 images are thread-safe (ZTS) and no longer ship PECL, so extensions are installed with PIE, and imagick, SPX, phpredis (6.4.0RC2) and Xdebug (3.6.0alpha1) use pre-release builds until they ship 8.6 support. swoole is not included. [PR #1469](https://github.com/markshust/docker-magento/pull/1469), [PR #1470](https://github.com/markshust/docker-magento/pull/1470)
+
+### Changed
+- **Default Mage-OS install bumped to 4.0.0.** `bin/download` and the README examples now install Mage-OS 4.0.0, which is built on the same Magento 2.4.9 base as 3.6.0. A new `mage-os 4` row in `versions.tsv` pins its images, and `bin/check-dependencies` gains a "Mage-OS 4.x" group (the menu is now 1–12). [PR #1466](https://github.com/markshust/docker-magento/pull/1466)
+- **Service versions now follow Adobe's current system requirements** for Magento 2.4.7–2.4.9 and the Mage-OS releases built on them: RabbitMQ 4.2 → 4.3, OpenSearch 3.6.0 → 3.10.1 (`magento-opensearch:3-1`), and Composer 2.9.8 → 2.10.3. MariaDB moves to **12.3** (Adobe's recommendation) for 2.4.9 and Mage-OS 3/4, and to **11.8** for 2.4.7, 2.4.8, Mage-OS 2 and the `compose.yaml` default. Existing projects pick these up the next time `bin/detect-versions` runs. MariaDB starts on older data volumes without changes, but back up your database first (`bin/mysqldump`) as with any major database upgrade. Magento 2.4.6 and older rows are unchanged. [PR #1468](https://github.com/markshust/docker-magento/pull/1468)
+- PHP images now include Xdebug 3.5.3, swoole 6.2.7 and ssh2 1.6.1. [PR #1468](https://github.com/markshust/docker-magento/pull/1468)
+
+### Fixed
+- **nginx2root (CVE-2026-123007, CVE-2026-123634, CVE-2026-123633, CVE-2026-121810, CVE-2026-113425).** The nginx 1.28 branch is end of life upstream and won't receive these fixes, so defaults move to the new nginx 1.30 image (1.30.8, which also fixes CVE-2026-132779). This also fixes the Magento 2.4.5 row, which paired the old `docker.sock` nginx 1.22 image with a PHP image that listens on `phpfpm.sock`. Magento 2.4.2/2.4.3 (PHP 7.4, long EOL) stay on `1.18-8`. [PR #1467](https://github.com/markshust/docker-magento/pull/1467), [#1464](https://github.com/markshust/docker-magento/issues/1464)
+- **PHP images rebuilt for the November 19 PHP security releases.** The images now ship PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13. New tags `8.2-fpm-11`, `8.3-fpm-9`, `8.4-fpm-4` and `8.5-fpm-2` (plus matching `-xdebug-` tags) are pinned in `compose.yaml` and `versions.tsv`, so `bin/update` pulls the patched images automatically. [PR #1467](https://github.com/markshust/docker-magento/pull/1467), [#1465](https://github.com/markshust/docker-magento/issues/1465)
+
+### CI
+- Dependabot bump: `docker/login-action` 4.7.0→4.8.0. [PR #1462](https://github.com/markshust/docker-magento/pull/1462)
+
 ## [53.2.0] - 2026-10-28
 
 ### Changed
