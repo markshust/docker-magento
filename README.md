@@ -41,6 +41,7 @@ View Dockerfiles for the latest tags:
   - [`8.3-fpm`, `8.3-fpm-9`](images/php/8.3) · [`8.3-fpm-xdebug`, `8.3-fpm-xdebug-9`](images/php/8.3)
   - [`8.4-fpm`, `8.4-fpm-4`](images/php/8.4) · [`8.4-fpm-xdebug`, `8.4-fpm-xdebug-4`](images/php/8.4)
   - [`8.5-fpm`, `8.5-fpm-2`](images/php/8.5) · [`8.5-fpm-xdebug`, `8.5-fpm-xdebug-2`](images/php/8.5)
+  - [`8.6-fpm`, `8.6-fpm-0`](images/php/8.6) · [`8.6-fpm-xdebug`, `8.6-fpm-xdebug-0`](images/php/8.6)
 - [markoshust/magento-opensearch (Docker Hub)](https://hub.docker.com/r/markoshust/magento-opensearch/)
   - [`1.2`, `1.2-0`](images/opensearch/1.2)
   - [`2.5`, `2.5-1`](images/opensearch/2.5)
