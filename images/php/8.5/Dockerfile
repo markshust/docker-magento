@@ -43,8 +43,8 @@ RUN apt-get update && apt-get install -y \
 
 RUN pecl channel-update pecl.php.net && pecl install \
     redis-6.3.0 \
-    ssh2-1.5.0 \
-    swoole-6.2.1 \
+    ssh2-1.6.1 \
+    swoole-6.2.7 \
     imagick-3.8.1 \
   && pecl clear-cache \
   && rm -rf /tmp/pear
@@ -93,7 +93,7 @@ RUN git clone --branch v0.4.22 --depth=1 https://github.com/NoiseByNorthwest/php
     && make install
 
 RUN curl -sS https://getcomposer.org/installer | \
-  php -- --version=2.9.8 --install-dir=/usr/local/bin --filename=composer
+  php -- --version=2.10.3 --install-dir=/usr/local/bin --filename=composer
 
 COPY conf/blackfire.ini $PHP_INI_DIR/conf.d/blackfire.ini
 COPY conf/spx.ini $PHP_INI_DIR/conf.d/spx.ini
@@ -109,7 +109,7 @@ WORKDIR /var/www/html
 FROM base AS xdebug
 USER root
 RUN pecl channel-update pecl.php.net \
-  && pecl install xdebug-3.5.1 \
+  && pecl install xdebug-3.5.3 \
   && pecl clear-cache \
   && rm -rf /tmp/pear \
   && docker-php-ext-enable xdebug \
