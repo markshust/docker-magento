@@ -41,7 +41,7 @@ View Dockerfiles for the latest tags:
   - [`8.3-fpm`, `8.3-fpm-9`](images/php/8.3) · [`8.3-fpm-xdebug`, `8.3-fpm-xdebug-9`](images/php/8.3)
   - [`8.4-fpm`, `8.4-fpm-4`](images/php/8.4) · [`8.4-fpm-xdebug`, `8.4-fpm-xdebug-4`](images/php/8.4)
   - [`8.5-fpm`, `8.5-fpm-2`](images/php/8.5) · [`8.5-fpm-xdebug`, `8.5-fpm-xdebug-2`](images/php/8.5)
-  - [`8.6-fpm`, `8.6-fpm-0`](images/php/8.6) · [`8.6-fpm-xdebug`, `8.6-fpm-xdebug-0`](images/php/8.6)
+  - [`8.6-fpm`, `8.6-fpm-1`](images/php/8.6) · [`8.6-fpm-xdebug`, `8.6-fpm-xdebug-1`](images/php/8.6)
     - PHP 8.6 is for early testing only: no Magento or Mage-OS release supports it yet, so `bin/detect-versions` never selects it. It is a thread-safe (ZTS) build, does not include swoole, and uses pre-release builds of Xdebug (3.6.0alpha1), phpredis (6.4.0RC2), imagick and SPX. To try it, set the `phpfpm` and `phpfpm-xdebug` images in `compose.override.yaml`.
 - [markoshust/magento-opensearch (Docker Hub)](https://hub.docker.com/r/markoshust/magento-opensearch/)
   - [`1.2`, `1.2-0`](images/opensearch/1.2)

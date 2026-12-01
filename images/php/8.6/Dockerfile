@@ -104,11 +104,14 @@ RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION, PHP_ZTS ? '-zts'
 
 ## php-spx 0.4.x stops at PHP 8.5. PHP 8.6 support is on the unreleased v0.5
 ## branch, so build from a pinned commit until a 0.5 release is tagged.
+## v0.5 compiles with -march=native unless CI=true, which ties the binary to
+## the build machine's CPU (under QEMU it crashes real arm64 hosts with
+## "Illegal instruction"), so build it portable.
 RUN git clone --branch v0.5 https://github.com/NoiseByNorthwest/php-spx.git /usr/lib/php-spx \
     && cd /usr/lib/php-spx \
     && git checkout ef1155c0 \
     && phpize \
-    && ./configure \
+    && CI=true ./configure \
     && make \
     && make install
 
