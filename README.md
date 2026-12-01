@@ -44,7 +44,7 @@ View Dockerfiles for the latest tags:
   - [`1.2`, `1.2-0`](images/opensearch/1.2)
   - [`2.5`, `2.5-1`](images/opensearch/2.5)
   - [`2.12`, `2.12-0`](images/opensearch/2.12)
-  - [`3`, `3-0`](images/opensearch/3)
+  - [`3`, `3-1`](images/opensearch/3)
 - [markoshust/magento-elasticsearch (Docker Hub)](https://hub.docker.com/r/markoshust/magento-elasticsearch/)
   - [`7.16`, `7.16-0`](images/elasticsearch/7.16)
   - [`7.17`, `7.17-1`](images/elasticsearch/7.17)
@@ -60,8 +60,10 @@ View Dockerfiles for the latest tags:
   - [`3.13`, `3.13-0`](images/rabbitmq/3.13)
   - [`4.1`, `4.1-0`](images/rabbitmq/4.1)
   - [`4.2`, `4.2-0`](images/rabbitmq/4.2)
+  - [`4.3`, `4.3-0`](images/rabbitmq/4.3)
 - [markoshust/magento-varnish (Docker Hub)](https://hub.docker.com/r/markoshust/magento-varnish/)
   - [`7.7`, `7.7-0`](images/varnish/7.7)
+  - [`8.0`, `8.0-0`](images/varnish/8.0)
 - [markoshust/ssh (Docker Hub)](https://hub.docker.com/r/markoshust/magento-ssh/)
   - [`latest`](images/ssh)
 
@@ -517,7 +519,7 @@ To disable this functionality, uncomment the last line in the `bin/start` file t
 
 ### Database
 
-The default database image is MariaDB (`mariadb:11.4` in `compose.yaml`); MySQL is optional (see comments in that file).
+The default database image is MariaDB (`mariadb:11.8` in `compose.yaml`); MySQL is optional (see comments in that file).
 
 The hostname of each service is the name of the service within the `compose.yaml` file. The database service hostname is `db` (not `localhost`) when accessing it from within a Docker container. The `bin/mysql` and `bin/mysqldump` scripts work with MariaDB and MySQL. Elasticsearch's hostname is `elasticsearch`.
 

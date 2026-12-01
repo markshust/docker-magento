@@ -36,4 +36,4 @@ jobs:
           push: true
           tags: |
             markoshust/magento-opensearch:3
-            markoshust/magento-opensearch:3-0
+            markoshust/magento-opensearch:3-1

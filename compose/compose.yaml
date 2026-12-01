@@ -51,7 +51,7 @@ services:
     #extra_hosts: *appextrahosts
 
   db:
-    image: mariadb:11.4
+    image: mariadb:11.8
     command:
       --max_allowed_packet=64M
       --optimizer_use_condition_selectivity=1
@@ -89,7 +89,7 @@ services:
   #    - "6379:6379"
 
   opensearch:
-    image: markoshust/magento-opensearch:3-0
+    image: markoshust/magento-opensearch:3-1
     ports:
       - "9200:9200"
       - "9300:9300"
@@ -130,7 +130,7 @@ services:
   #    #- "xpack.security.enabled=false"
 
   rabbitmq:
-    image: markoshust/magento-rabbitmq:4.2-0
+    image: markoshust/magento-rabbitmq:4.3-0
     ports:
       - "15672:15672"
       - "5672:5672"
@@ -148,7 +148,7 @@ services:
   ## file, and the varnish healthcheck in compose.healthcheck.yaml. See the
   ## "Varnish" section of the README for the Magento configuration this needs.
   #varnish:
-  #  image: markoshust/magento-varnish:7.7-0
+  #  image: markoshust/magento-varnish:8.0-0
   #  ports:
   #    - "6081:80"
   #  volumes:
