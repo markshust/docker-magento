@@ -12,7 +12,7 @@
 
 services:
   app:
-    image: markoshust/magento-nginx:1.28-0
+    image: markoshust/magento-nginx:1.30-0
     ports:
       - "80:8000"
       - "443:8443"
@@ -37,13 +37,13 @@ services:
     #    target: /etc/nginx/conf.d/default.conf
 
   phpfpm:
-    image: markoshust/magento-php:8.4-fpm-3
+    image: markoshust/magento-php:8.4-fpm-4
     volumes: *appvolumes
     env_file: env/phpfpm.env
     #extra_hosts: *appextrahosts
 
   phpfpm-xdebug:
-    image: markoshust/magento-php:8.4-fpm-xdebug-3
+    image: markoshust/magento-php:8.4-fpm-xdebug-4
     volumes: *appvolumes
     env_file:
       - env/phpfpm.env
