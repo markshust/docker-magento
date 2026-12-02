@@ -20,7 +20,8 @@
 #      stamped changelog section as the release notes.
 #
 # Flags:
-#   --dry-run   Stamp the files, show the diff, then revert and exit. No commit,
+#   --dry-run   Stamp the files, show the diff, then undo the stamp (keeping the
+#               skill's uncommitted [Unreleased] entries) and exit. No commit,
 #               no push, no tag, no release.
 #   --yes       Skip the interactive "proceed to push/tag/publish?" prompt.
 #               The skill passes this after you approve in chat.
@@ -125,6 +126,18 @@ printf '%s\n' "$UNRELEASED_BODY" | grep -Eq '^- ' \
 
 RELEASE_DATE="$(date +%F)"
 
+# Keep a copy of the pre-stamp CHANGELOG.md. It holds the skill's uncommitted
+# [Unreleased] entries, so a dry run or an abort must restore this copy rather
+# than `git checkout` it back to HEAD (which would discard those entries).
+CHANGELOG_BACKUP="$(mktemp)"
+NOTES_FILE=""
+trap 'rm -f "$CHANGELOG_BACKUP" "$NOTES_FILE"' EXIT
+cp "$CHANGELOG" "$CHANGELOG_BACKUP"
+restore_files() {
+  cp "$CHANGELOG_BACKUP" "$CHANGELOG"
+  git checkout -- "$COMPOSE"
+}
+
 # --- Stamp CHANGELOG.md -----------------------------------------------------
 # Replace the first `## [Unreleased]` line with a fresh empty Unreleased
 # heading followed by the new version heading. Entries below stay put and
@@ -147,7 +160,6 @@ grep -q "^## Version ${VERSION}$" "$COMPOSE" \
 
 # --- Extract the just-stamped section for release notes ---------------------
 NOTES_FILE="$(mktemp)"
-trap 'rm -f "$NOTES_FILE"' EXIT
 awk -v ver="$VERSION" '
   $0 ~ "^## \\[" ver "\\] - " { cap=1; next }
   cap && /^## \[/             { cap=0 }
@@ -165,8 +177,8 @@ echo "----------------------------------------------------------------------"
 
 # --- Dry run stops here -----------------------------------------------------
 if [ "$DRY_RUN" -eq 1 ]; then
-  git checkout -- "$CHANGELOG" "$COMPOSE"
-  warn "--dry-run: reverted file changes, nothing committed or pushed."
+  restore_files
+  warn "--dry-run: reverted the version stamp, nothing committed or pushed. [Unreleased] entries kept."
   exit 0
 fi
 
@@ -177,7 +189,7 @@ if [ "$ASSUME_YES" -ne 1 ]; then
   read -r reply
   case "$reply" in
     y|Y|yes|YES) : ;;
-    *) git checkout -- "$CHANGELOG" "$COMPOSE"; die "aborted by user; file changes reverted." ;;
+    *) restore_files; die "aborted by user; version stamp reverted, [Unreleased] entries kept." ;;
   esac
 fi
 
