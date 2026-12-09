@@ -1038,6 +1038,10 @@ curl --cookie "SPX_REPORT=full; SPX_ENABLED=1; SPX_SAMPLING_PERIOD=5000" https:/
 
 Additional information of how to work with SPX is available at https://www.youtube.com/watch?v=xk-JiBLsKfA
 
+### AI Coding Agents
+
+New projects include an `AGENTS.md` file with instructions for AI coding agents such as Claude Code, Cursor, Codex and GitHub Copilot: run everything through the `bin/` helpers, which commands are safe, and which ones to never run without asking (like `bin/removeall` or `bin/stopall`). `CLAUDE.md` imports it for Claude Code. `bin/update` overwrites both files, so keep project-specific notes in `src/AGENTS.md`.
+
 ## Known Issues
 
 There are currently no large known issues or workarounds needed to use docker-magento with your Magento project. If you find any, please [report them](https://github.com/markshust/docker-magento/issues)!
