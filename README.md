@@ -1040,7 +1040,19 @@ Additional information of how to work with SPX is available at https://www.youtu
 
 ### AI Coding Agents
 
-New projects include an `AGENTS.md` file with instructions for AI coding agents such as Claude Code, Cursor, Codex and GitHub Copilot: run everything through the `bin/` helpers, which commands are safe, and which ones to never run without asking (like `bin/removeall` or `bin/stopall`). `CLAUDE.md` imports it for Claude Code. `bin/update` overwrites both files, so keep project-specific notes in `src/AGENTS.md`.
+An optional `AGENTS.md` tells AI coding agents such as Claude Code, Cursor, Codex and GitHub Copilot to use the `bin/` helpers, and which commands to never run without asking (like `bin/removeall`). To use it, copy it to your project root:
+
+```bash
+cp -n template/AGENTS.md AGENTS.md
+```
+
+Claude Code reads `CLAUDE.md`, so import the file there:
+
+```bash
+echo '@AGENTS.md' >> CLAUDE.md
+```
+
+Add your own project notes to `AGENTS.md`. `bin/update` only updates the copy in `template/`, so your changes are kept.
 
 ## Known Issues
 
