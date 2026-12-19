@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [54.1.0] - 2026-12-19
+
+### Added
+- Optional `template/AGENTS.md` for AI coding agents (Claude Code, Cursor, Codex, GitHub Copilot). It tells them to run everything through the `bin/` helpers, and which commands to never run without asking (like `bin/removeall`). It's opt-in: copy it to your project root as shown in the README's new "AI Coding Agents" section. `bin/update` only updates the copy in `template/`, so your own `AGENTS.md` and `CLAUDE.md` are left alone. [PR #1473](https://github.com/markshust/docker-magento/pull/1473), [#1472](https://github.com/markshust/docker-magento/issues/1472)
+
+### Changed
+- Mailcatcher updated from 0.10.0 to **0.11.0**, which replaces a May 2024 image with newer Ruby, Rack, Sinatra and WebSocket libraries and clears most of their known security advisories. Ports and settings are unchanged. [PR #1474](https://github.com/markshust/docker-magento/pull/1474)
+
+### Fixed
+- **Fresh Mage-OS installs work again; the default is now 4.2.0.** Composer blocks package versions with security advisories, and every `predis/predis` 2.x release now has one, so installing Mage-OS 3.6.0, 4.0.0 or 4.1.0 fails with "Your requirements could not be resolved". Mage-OS 4.2.0 moves to predis 3.8 and installs cleanly. `bin/download`, `bin/check-dependencies` and the README examples now use it, with no image changes needed. [PR #1477](https://github.com/markshust/docker-magento/pull/1477)
+- **PHP images rebuilt for the December 17 PHP security releases.** The images now ship PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1. New tags `8.2-fpm-12`, `8.3-fpm-10`, `8.4-fpm-5`, `8.5-fpm-3` and `8.6-fpm-2` (plus matching `-xdebug-` tags) are available, and the 8.2–8.5 tags are pinned in `compose.yaml` and `versions.tsv`. To get them, run `bin/update`, then `bin/detect-versions` and `bin/restart`. [PR #1476](https://github.com/markshust/docker-magento/pull/1476), [#1475](https://github.com/markshust/docker-magento/issues/1475)
+
 ## [54.0.0] - 2026-12-01
 
 ### Added
